@@ -1,0 +1,11 @@
+
+/* OBS表示テスト用 */
+body {
+  background-color: transparent;
+}
+
+.test {
+  color: #ff6600;
+  font-size: 30px;
+}
+  
