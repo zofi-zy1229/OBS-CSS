@@ -1,0 +1,166 @@
+:root {
+  --chat-width: 500px;
+  --chat-tab-height: 48px;
+  --chat-padding: 12px;
+  --chat-avatar-width: 40px;
+  --chat-gap: 12px;
+  --chat-font: "Meiryo", "メイリオ", "Yu Gothic", "游ゴシック",
+    "Hiragino Kaku Gothic ProN", sans-serif;
+  --chat-font-size: 24px;
+  --chat-text: #D4D3D1;
+  --chat-success: rgb(33, 150, 243);
+  --chat-fail: rgb(245, 0, 87);
+  --chat-lines: 30;
+}
+
+html,
+body {
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+body * {
+  visibility: hidden !important;
+}
+
+.MuiDrawer-paperAnchorDockedRight ul.MuiList-root[role="log"],
+.MuiDrawer-paperAnchorDockedRight ul.MuiList-root[role="log"] *,
+.MuiDrawer-paperAnchorDockedRight :is(.MuiTabs-root, [role="tablist"]),
+.MuiDrawer-paperAnchorDockedRight :is(.MuiTabs-root, [role="tablist"]) * {
+  visibility: visible !important;
+}
+
+ul.MuiList-root[role="log"],
+ul.MuiList-root[role="log"] *,
+ul.MuiList-root[role="log"] *::before,
+ul.MuiList-root[role="log"] *::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.MuiDrawer-paperAnchorDockedRight {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  width: min(100vw, var(--chat-width)) !important;
+  max-width: none !important;
+  height: 100vh !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+.MuiDrawer-paperAnchorDockedRight
+  :is(.MuiTabs-root, [role="tablist"]:not(.MuiTabs-root [role="tablist"])) {
+  position: fixed !important;
+  inset: auto auto 0 0 !important;
+  width: min(100vw, var(--chat-width)) !important;
+  height: var(--chat-tab-height) !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
+}
+
+.MuiDrawer-paperAnchorDockedRight :is(.MuiTabs-root, [role="tablist"]),
+.MuiDrawer-paperAnchorDockedRight :is(.MuiTabs-root, [role="tablist"]) * {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+ul.MuiList-root[role="log"] {
+  position: absolute !important;
+  inset: 0 0 var(--chat-tab-height) !important;
+  width: 100% !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden auto !important;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+ul.MuiList-root[role="log"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* ココフォリアが計算した高さを保ち、ログが少ないときは下に寄せる。 */
+ul.MuiList-root[role="log"] > div {
+  flex: none;
+  margin-block-start: auto;
+}
+
+ul.MuiList-root[role="log"] > div > div[data-index]:nth-last-child(n+21),
+ul.MuiList-root[role="log"] > div > div[data-index]:nth-last-child(n+21) * {
+  visibility: hidden !important;
+}
+
+ul.MuiList-root[role="log"] > div > div[data-index] > .MuiListItem-root {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  column-gap: var(--chat-gap) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: var(--chat-padding) !important;
+  border: 0 !important;
+  animation: chat-slide-in 320ms ease-out both;
+}
+
+ul.MuiList-root[role="log"] .MuiListItemAvatar-root {
+  flex: 0 0 var(--chat-avatar-width) !important;
+  width: var(--chat-avatar-width) !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+ul.MuiList-root[role="log"] .MuiAvatar-root {
+  max-width: 100% !important;
+  border-radius: 50% !important;
+}
+
+ul.MuiList-root[role="log"] .MuiListItem-root
+  > :is(.MuiListItemText-root, .MuiListItemAvatar-root + div) {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  text-align: start !important;
+}
+
+ul.MuiList-root[role="log"] :is(.MuiListItemText-primary, .MuiTypography-caption, .MuiDivider-root) {
+  display: none !important;
+}
+
+ul.MuiList-root[role="log"] .MuiListItem-root :is(p, .MuiListItemText-secondary) {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--chat-lines);
+  overflow: hidden;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  font: var(--chat-font-size) / 1.5 var(--chat-font) !important;
+  color: var(--chat-text) !important;
+}
+
+ul.MuiList-root[role="log"] .MuiListItem-root .MuiTypography-colorPrimary {
+  color: var(--chat-success) !important;
+}
+
+ul.MuiList-root[role="log"] .MuiListItem-root .MuiTypography-colorSecondary {
+  color: var(--chat-fail) !important;
+}
+
+@keyframes chat-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
